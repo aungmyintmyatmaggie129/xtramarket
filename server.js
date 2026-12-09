@@ -4,6 +4,15 @@ const express = require('express');
 const app = express();
 require("dotenv").config();
 const mongoose = require('mongoose');
+const dns = require('dns');
+// MongoDB Atlas resolves the cluster via SRV/TXT DNS records.
+// On this machine Node's resolver defaults to 127.0.0.1 (nothing is listening there),
+// which causes: querySrv ECONNREFUSED _mongodb._tcp.<cluster>.mongodb.net
+// Fall back to public resolvers when no usable DNS server is configured.
+const usableResolvers = dns.getServers().filter((server) => server !== '127.0.0.1' && server !== '::1');
+if (usableResolvers.length === 0) {
+    dns.setServers(['8.8.8.8', '1.1.1.1']);
+}
 const Post = require('./model/post');
 const expressLayouts = require('express-ejs-layouts');
 const cors = require('cors');
@@ -106,5 +115,5 @@ mongoose.connect(dbLink).then(() => {
     })
 
 }).catch(e => {
-    console.log('Cannot connect to db.')
+    console.error('Cannot connect to db:', e.message);
 })
