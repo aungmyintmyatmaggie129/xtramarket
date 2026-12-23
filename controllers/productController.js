@@ -1,5 +1,5 @@
 const Product = require('../model/product');
-const cloudinary = require('../config/cloudinary');
+const {cloudinary} = require('../config/cloudinary');
 const streamifier = require('streamifier');
 
 const uploadToCloudinary = (buffer) => {

@@ -44,7 +44,8 @@ app.get('/', (req, res) => {
 //This is home page
 app.get('/index', (req, res) => {
     // Sending Card Data to home Page
-    res.render('index', { cardData: cardData.slice(0, 8), title: "Home Page"});
+    let randomProduct = Math.floor(Math.random() * 5);
+    res.render('index', { cardData: cardData.slice(randomProduct, randomProduct + 8), title: "Home Page"});
 })
 
 
@@ -65,7 +66,8 @@ app.get('/cart', async(req, res) => {
     // Sending Card Data to new product Page
     let posts = await Post.find().sort({createdAt: -1});
     // console.log(posts)
-    res.render('cart', { cardData: cardData.slice(4, 8) , posts ,title: "Cart Page"});
+    let randomProduct = Math.floor(Math.random() * 5)
+    res.render('cart', { cardData: cardData.slice(randomProduct, randomProduct+4) , posts ,title: "Cart Page"});
     // console.log(posts);
     // console.log(posts.img)
 })
